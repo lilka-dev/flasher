@@ -11,6 +11,7 @@ esptool.catch(() => {});
 const translations = {
   uk: {
     pageTitle: 'Lilka Flasher — оновлення прошивки',
+    brand: 'Прошивач',
     heroTitle: 'Прошивка Keira для Lilka',
     subtitle: 'Встановлення прямо з браузера — без додаткових програм.',
     step1: 'Підключіть Lilka до комп\'ютера USB-кабелем',
@@ -32,12 +33,12 @@ const translations = {
     eraseBtn: 'Стерти flash',
     eraseConfirm: 'Ви впевнені? Це повністю зітре flash-пам\'ять пристрою!',
     erasingFlash: 'Стирання flash-пам\'яті... Це може зайняти деякий час.',
-    eraseSuccess: '✅ Flash-пам\'ять успішно стерто!',
+    eraseSuccess: 'Flash-пам\'ять успішно стерто!',
     modalTitle: 'Прошивка',
     chooseLanguage: 'Мова прошивки',
     manualStep1: 'Крок 1: завантажте файл прошивки',
     manualStep2: 'Крок 2: виберіть завантажений файл',
-    fileSelectDefault: '📁 Вибрати .bin файл',
+    fileSelectDefault: 'Вибрати .bin файл',
     fileMustBeBin: 'Будь ласка, виберіть файл з розширенням .bin',
     flashBtn: 'Підключити та прошити',
     cancel: 'Скасувати',
@@ -45,8 +46,8 @@ const translations = {
     retry: 'Спробувати знову',
     busy: 'Зачекайте...',
     flashingInProgressConfirm: 'Прошивка в процесі. Ви впевнені, що хочете скасувати?',
-    serialNeedHttps: '⚠️ Web Serial API потребує HTTPS або localhost. Поточний протокол: {protocol}',
-    serialUnsupported: '⚠️ Ваш браузер не підтримує Web Serial API. Використовуйте Chrome, Edge або Opera.',
+    serialNeedHttps: 'Web Serial API потребує HTTPS або localhost. Поточний протокол: {protocol}',
+    serialUnsupported: 'Ваш браузер не підтримує Web Serial API. Використовуйте Chrome, Edge або Opera.',
     selectComPort: 'Виберіть COM-порт у діалоговому вікні...',
     downloadingFirmware: 'Завантаження прошивки...',
     fileSize: 'Розмір файлу: {size}',
@@ -55,11 +56,12 @@ const translations = {
     chipDetected: 'Виявлено чіп: {chip}',
     writingProgress: 'Запис: {written} / {total}',
     restartingDevice: 'Перезапуск пристрою...',
-    flashSuccess: '✅ Прошивка успішно завершена!',
-    errorPrefix: '❌ Помилка: {message}'
+    flashSuccess: 'Прошивка успішно завершена!',
+    errorPrefix: 'Помилка: {message}'
   },
   en: {
     pageTitle: 'Lilka Flasher — firmware update',
+    brand: 'Flasher',
     heroTitle: 'Keira firmware for Lilka',
     subtitle: 'Install right from your browser — no extra software needed.',
     step1: 'Connect Lilka to your computer with a USB cable',
@@ -81,12 +83,12 @@ const translations = {
     eraseBtn: 'Erase flash',
     eraseConfirm: 'Are you sure? This will completely erase the device flash memory!',
     erasingFlash: 'Erasing flash memory... This may take a while.',
-    eraseSuccess: '✅ Flash memory erased successfully!',
+    eraseSuccess: 'Flash memory erased successfully!',
     modalTitle: 'Flash',
     chooseLanguage: 'Firmware language',
     manualStep1: 'Step 1: download the firmware file',
     manualStep2: 'Step 2: select the downloaded file',
-    fileSelectDefault: '📁 Choose .bin file',
+    fileSelectDefault: 'Choose .bin file',
     fileMustBeBin: 'Please choose a file with .bin extension',
     flashBtn: 'Connect and flash',
     cancel: 'Cancel',
@@ -94,8 +96,8 @@ const translations = {
     retry: 'Try again',
     busy: 'Please wait...',
     flashingInProgressConfirm: 'Flashing is in progress. Are you sure you want to cancel?',
-    serialNeedHttps: '⚠️ Web Serial API requires HTTPS or localhost. Current protocol: {protocol}',
-    serialUnsupported: '⚠️ Your browser does not support Web Serial API. Use Chrome, Edge or Opera.',
+    serialNeedHttps: 'Web Serial API requires HTTPS or localhost. Current protocol: {protocol}',
+    serialUnsupported: 'Your browser does not support Web Serial API. Use Chrome, Edge or Opera.',
     selectComPort: 'Select the COM port in the dialog...',
     downloadingFirmware: 'Downloading firmware...',
     fileSize: 'File size: {size}',
@@ -104,12 +106,11 @@ const translations = {
     chipDetected: 'Chip detected: {chip}',
     writingProgress: 'Writing: {written} / {total}',
     restartingDevice: 'Restarting device...',
-    flashSuccess: '✅ Flashing completed successfully!',
-    errorPrefix: '❌ Error: {message}'
+    flashSuccess: 'Flashing completed successfully!',
+    errorPrefix: 'Error: {message}'
   }
 };
 
-const LANG_FLAGS = {UK: '🇺🇦', UA: '🇺🇦', EN: '🇬🇧', DE: '🇩🇪', PL: '🇵🇱', ES: '🇪🇸', FR: '🇫🇷'};
 
 let currentLanguage = 'uk';
 let releases = [];
@@ -236,7 +237,7 @@ function firmwareLabel(filename) {
         .of(code === 'UA' ? 'uk' : code.toLowerCase());
     name = name[0].toUpperCase() + name.slice(1);
   } catch {}
-  return `${LANG_FLAGS[code] ?? '🌐'} ${name}`;
+  return name;
 }
 
 // esptool-js 0.4 takes firmware as a binary string
@@ -353,7 +354,7 @@ function renderReleases() {
     const disabledText = !canInstall ? t('noBinary') : !hasWebSerial() ? t('unsupported') : '';
     const button = disabledText ?
         `<button class="btn btn-primary btn-sm" disabled>${disabledText}</button>` :
-        `<button class="btn btn-primary btn-sm" data-install="${index}">⚡ ${t('install')}</button>`;
+        `<button class="btn btn-primary btn-sm" data-install="${index}">${t('install')}</button>`;
     const notes = release.body ?
         `<details class="release-notes"${index === 0 ? ' open' : ''}>
            <summary>${t('changes')}</summary>
@@ -410,7 +411,7 @@ function renderFirmwareOptions() {
     const content = `<span>${firmwareLabel(fw.name)}</span><small>${formatSize(fw.size)}</small>`;
     return isLocalFirmware ?
         `<button type="button" class="fw-option${fw === selectedFirmware ? ' selected' : ''}" data-firmware="${index}">${content}</button>` :
-        `<a class="fw-option" href="${escapeHtml(fw.browser_download_url)}" download>📥 ${content}</a>`;
+        `<a class="fw-option" href="${escapeHtml(fw.browser_download_url)}" download>${content}</a>`;
   }).join('');
 }
 
@@ -471,7 +472,7 @@ function onFileSelected() {
     onFileSelected();
     return;
   }
-  fileInputText.textContent = `✅ ${file.name} (${formatSize(file.size)})`;
+  fileInputText.textContent = `${file.name} (${formatSize(file.size)})`;
   firmwareData = file.arrayBuffer().then(buffer => new Uint8Array(buffer));
 }
 
